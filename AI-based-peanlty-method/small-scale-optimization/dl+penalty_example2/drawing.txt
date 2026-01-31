@@ -1,0 +1,123 @@
+
+max_value = max(gx11);
+max_position = find(gx11 == max_value, 1);
+plot(tspan,gx11,'-r',tspan,tspan-tspan,'--k','LineWidth', 1);
+hold on
+plot(tspan(max_position), max_value, 'r*', 'MarkerSize', 10);
+hold on
+xlabel('time/s')
+ylabel('${g_1}$','Interpreter','latex')
+legend('${g_1}$','$g_1=0$','$\max \;{g_1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 4.5 -1.8 0.1] )  
+
+max_valueu1 = max(gu1);
+plot(tspan,gu1,'-r','LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('${g(x,u)_{2}}$','Interpreter','latex')
+legend('${g(x,u)_{2}}$','Interpreter','latex')
+axis( [0 4.5 -1.8 0.1] )  
+
+max_valueu2 = max(gu2);
+plot(tspan,gu2,'-r','LineWidth', 1);
+hold on
+last_x = tspan(end);
+last_y = gu2(end);
+
+% 标注最后一个点的坐标
+text(last_x, last_y, ['(' num2str(last_x) ', ' num2str(last_y) ')'], ...
+    'HorizontalAlignment', 'right', ...
+    'VerticalAlignment', 'bottom');
+
+
+% 添加箭头指向最后一个点（可选）
+%annotation('arrow', [last_x/5, last_x], [last_y/5, last_y]);
+
+xlabel('time/s')
+ylabel('${g_{3}(x,u)}$','Interpreter','latex')
+legend('${g_{3}(x,u)}$','Interpreter','latex')
+axis( [0 5 -1.5 0.1] )  
+
+
+plot(tspan,u,'-r','LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('DNN','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 4.5 -1.7 1.1] )
+
+
+                 
+
+
+                    
+                     %maxvalue=-5.7205e-4 ro=200 epochs=3000 ir=0.001 loss=45.3604  
+
+
+t_epoch=linspace(0,2999,3000);
+plot(t_epoch,loss_100,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(t_epoch,loss_200,'-r', 'LineWidth', 1);
+hold on
+plot(t_epoch,loss_500,'-c', 'LineWidth', 1);
+hold on
+plot(t_epoch,loss_1000,'-m', 'LineWidth', 1);
+hold on
+xlabel('epochs')
+ylabel('loss','Interpreter','latex')
+legend('$\rho=100$','$\rho=200$','$\rho=500$','$\rho=1000$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3000 40 150] )
+
+
+plot(tspan,u_100,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(tspan,u_200,'-r', 'LineWidth', 1);
+hold on
+plot(tspan,u_500,'-c', 'LineWidth', 1);
+hold on
+plot(tspan,u_1000,'-m', 'LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('$\rho=100$','$\rho=200$','$\rho=500$','$\rho=1000$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 4.5 -1.7 1.1] )
+
+max_value_ro_1 = max(gx11_100);
+max_position_ro_1 = find(gx11_100 == max_value_ro_1, 1);
+plot(tspan,gx11_100,'Color', [1, 0.8, 0],'LineWidth', 1);
+hold on
+max_value_ro_10 = max(gx11_200);
+max_position_ro_10 = find(gx11_200 == max_value_ro_10, 1);
+plot(tspan,gx11_200,'-r','LineWidth', 1);
+hold on
+max_value_ro_100 = max(gx11_500);
+max_position_ro_100 = find(gx11_500 == max_value_ro_100, 1);
+plot(tspan,gx11_500,'-c','LineWidth', 1);
+hold on
+max_value_ro_1000 = max(gx11_1000);
+max_position_ro_1000 = find(gx11_1000 == max_value_ro_1000, 1);
+plot(tspan,gx11_1000,'-m','LineWidth', 1);
+hold on
+plot(tspan,tspan-tspan,'--k','LineWidth', 1);
+hold on
+plot(tspan(max_position_ro_1), max_value_ro_1, ...
+     '*', ...  % 保留星号标记样式
+     'Color', [1, 0.8, 0], ...  % 颜色改为深黄色（与曲线一致）
+     'MarkerSize', 10);  % 保持标记大小10
+hold on
+plot(tspan(max_position_ro_10), max_value_ro_10,'r*', ...  % 颜色改为深黄色（与曲线一致）
+     'MarkerSize', 10);  % 保持标记大小10
+hold on
+plot(tspan(max_position_ro_100), max_value_ro_100,'c*','MarkerSize', 10);  % 保持标记大小10
+hold on
+plot(tspan(max_position_ro_1000), max_value_ro_1000,'m*','MarkerSize', 10);  % 保持标记大小10
+
+xlabel('time/s')
+ylabel('${g_1}$','Interpreter','latex')
+legend('$\rho=100$','$\rho=200$','$\rho=500$','$\rho=1000$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 4.5 -1.8 0.1] )  

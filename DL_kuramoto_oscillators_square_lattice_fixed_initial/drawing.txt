@@ -1,0 +1,128 @@
+
+max_value = max(gx11);
+max_position = find(gx11 == max_value, 1);
+plot(tspan,gx11,'-g',tspan,tspan-tspan,'--b','LineWidth', 1);
+hold on
+plot(tspan(max_position), max_value, 'r*', 'MarkerSize', 10);
+hold on
+xlabel('time/s')
+ylabel('${g_{1}(x,u)}$','Interpreter','latex')
+legend('${g_{1}(x,u)}$','$g(u,t)=0$','$max {g(u,t)_{1}}$','Interpreter','latex')
+axis( [0 5 -0.8 0.1] )  
+
+max_valueu1 = max(gu1);
+plot(tspan,gu1,'-r','LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('${g(x,u)_{2}}$','Interpreter','latex')
+legend('${g(x,u)_{2}}$','Interpreter','latex')
+axis( [0 5 -1.5 0.1] )  
+
+max_valueu2 = max(gu2);
+plot(tspan,gu2,'-r','LineWidth', 1);
+hold on
+last_x = tspan(end);
+last_y = gu2(end);
+
+% 标注最后一个点的坐标
+text(last_x, last_y, ['(' num2str(last_x) ', ' num2str(last_y) ')'], ...
+    'HorizontalAlignment', 'right', ...
+    'VerticalAlignment', 'bottom');
+
+
+% 添加箭头指向最后一个点（可选）
+%annotation('arrow', [last_x/5, last_x], [last_y/5, last_y]);
+
+xlabel('time/s')
+ylabel('${g_{3}(x,u)}$','Interpreter','latex')
+legend('${g_{3}(x,u)}$','Interpreter','latex')
+axis( [0 5 -1.5 0.1] )  
+
+
+plot(tspan,u,'-r','LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('$u(t)$','Interpreter','latex')
+axis( [0 5 -0.5 1] )
+
+
+                 
+
+
+                     %maxvalue=-0.0818 ro=1000 epochs=3000 ir=0.001 loss=3.7537  u满足
+                     %maxvalue=-0.0357 ro=100 epochs=3000 ir=0.001 loss=3.083  u满足
+                     %maxvalue=-0.0086 ro=10 epochs=3000 ir=0.001 loss=2.9718  u满足神了，全满足，结果还小
+                     %maxvalue=0.0578(违反) ro=1 epochs=3000 ir=0.001 loss=2.9356  u1 为6.7158e-04 u2满足
+                     
+
+
+figure; % 创建一个新的图形窗口
+for i = 1:size(r, 1)
+    plot(tspan, r(i, :),'Color', [1, 0.8, 0],'LineWidth', 1); % 绘制每行作为一条曲线
+hold on; % 保持当前图形，以便绘制多条曲线
+end
+
+xlabel('time/s'); % 设置横轴标签
+ylabel('$r(t)$','Interpreter','latex'); % 设置纵轴标签
+legend('${\rho=1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3 0.84 1.03] ) 
+hold off; % 释放图形保持状态
+
+
+
+figure; % 创建一个新的图形窗口
+for i = 1:size(X_matrix, 1)
+    plot(tspan, X_matrix(i, :),'Color', [1, 0.8, 0],'LineWidth', 0.1); % 绘制每行作为一条曲线
+hold on; % 保持当前图形，以便绘制多条曲线
+end
+plot(tspan,tspan-tspan-1,'--k','LineWidth', 1);
+hold on
+plot(tspan,tspan-tspan+1,'--k','LineWidth', 1);
+hold on
+xlabel('time/s'); % 设置横轴标签
+ylabel('$\theta_{i}(t)$','Interpreter','latex'); % 设置纵轴标签
+legend('${\rho=1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3 -2 2] ) 
+hold off; % 释放图形保持状态
+                     
+
+
+
+
+
+figure; % 创建一个新的图形窗口
+for i = 1:size(u, 1)
+    plot(tspan, u(i, :),'Color', [1, 0.8, 0],'LineWidth', 0.1); % 绘制每行作为一条曲线
+hold on; % 保持当前图形，以便绘制多条曲线
+end
+plot(tspan,tspan-tspan,'--k','LineWidth', 1);
+hold on
+plot(tspan,tspan-tspan+500,'--k','LineWidth', 1);
+hold on
+xlabel('time/s'); % 设置横轴标签
+ylabel('${u_i(t)}$','Interpreter','latex'); % 设置纵轴标签
+legend('${\rho=1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3 -50 550] ) 
+hold off; % 释放图形保持状态
+
+
+
+figure; % 创建一个新的图形窗口
+for i = 1:size(u, 1)
+    plot(tspan, u(i, :),'-g','LineWidth', 0.1); % 绘制每行作为一条曲线
+hold on; % 保持当前图形，以便绘制多条曲线
+end
+plot(tspan,tspan-tspan,'--k','LineWidth', 1);
+hold on
+plot(tspan,tspan-tspan+500,'--k','LineWidth', 1);
+hold on
+xlabel('time/s'); % 设置横轴标签
+ylabel('${u_i(t)}$','Interpreter','latex'); % 设置纵轴标签
+legend('square lattice ${(\rho=0)}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3 -100 2000] ) 
+hold off; % 释放图形保持状态

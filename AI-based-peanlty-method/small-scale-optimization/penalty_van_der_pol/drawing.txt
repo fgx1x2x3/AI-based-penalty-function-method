@@ -1,0 +1,65 @@
+%N=20:
+max_value1 = max(statex1);
+max_position1 = find(statex1 == max_value1, 1);
+plot(tt,statex1,'-b',tt,tt-tt,'--k','LineWidth',1);
+hold on
+plot(tt(max_position1), max_value1, 'b*', 'MarkerSize', 10);
+hold on
+xlabel('time/s')
+ylabel('$g_1$','Interpreter','latex')
+legend('$g_1$','$g_1=0$','$\max \;{g_1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 5 -0.8 0.1] )
+
+%N=100:
+max_value1 = max(statex1);
+max_position1 = find(statex1 == max_value1, 1);
+plot(tt,statex1,'-g',tt,tt-tt,'--k','LineWidth',1);
+hold on
+plot(tt(max_position1), max_value1, 'g*', 'MarkerSize', 10);
+hold on
+xlabel('time/s')
+ylabel('$g_1$','Interpreter','latex')
+legend('$g_1$','$g_1=0$','$\max \;{g_1}$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 5 -0.8 0.1] )
+
+t1=linspace(0,T,N);
+stairs(t1, -0.3-u_old,'-r', 'LineWidth', 1);
+grid on;
+xlabel('time/s')
+ylabel('${g(x,u)_{2}}$','Interpreter','latex')
+axis( [0 5 -1.5 0.1] )
+
+
+t1=linspace(0,T,N);
+stairs(t1, u_old-1,'-r', 'LineWidth', 1);
+grid on;
+xlabel('time/s')
+ylabel('${g(x,u)_{2}}$','Interpreter','latex')
+axis( [0 5 -1.5 0.1] )
+
+
+
+
+
+
+
+
+t1=linspace(0,T,N);
+stairs(t1, u_old,'-b', 'LineWidth', 1);
+grid on;
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('CVP,N=20')
+set(gca,'FontSize',15);
+axis( [0 5 -0.3 1] )
+
+t1=linspace(0,T,N);
+stairs(t1, u_old,'-g', 'LineWidth', 1);
+grid on;
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('CVP,N=100')
+set(gca,'FontSize',15);
+axis( [0 5 -0.31 1] )

@@ -1,0 +1,106 @@
+plot(t,u,'-b', 'LineWidth', 1);
+hold on
+plot(t,a,'-k', 'LineWidth', 1);
+hold on
+plot(t,b,'-g', 'LineWidth', 1);
+hold on
+xlabel('time/s')
+%ylabel('$u(t)$','Interpreter','latex')
+legend('$u^*(t)$','$a(t)$','$b(t)$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 1 0 5] )
+
+ 
+plot(tspan,u_1,'-b', 'LineWidth', 1);
+hold on
+plot(tspan,a_1,'-k', 'LineWidth', 1);
+hold on
+plot(tspan,b_1,'-g', 'LineWidth', 1);
+hold on
+max_value_u_1 = max(u_1);
+max_position_u_1 = find(u_1 == max_value_u_1, 1);
+plot(tspan(max_position_u_1), max_value_u_1,'b*', ...  % 颜色改为深黄色（与曲线一致）
+     'MarkerSize', 10);  % 保持标记大小10
+hold on
+xlabel('time/s')
+legend('$u(t)$','$a(t)$','$b(t)$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 1 0 5] )
+
+
+
+ 
+
+
+plot(tspan,u_1,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(tspan,u_10,'-r', 'LineWidth', 1);
+hold on
+plot(tspan,u_100,'-c', 'LineWidth', 1);
+hold on
+
+max_value_u_1 = max(u_1);
+max_position_u_1 = find(u_1 == max_value_u_1, 1);
+max_value_u_10 = max(u_10);
+max_position_u_10 = find(u_10 == max_value_u_10, 1);
+max_value_u_100 = max(u_100);
+max_position_u_100 = find(u_100 == max_value_u_100, 1);
+
+plot(tspan(max_position_u_1), max_value_u_1, ...
+     '*', ...  % 保留星号标记样式
+     'Color', [1, 0.8, 0], ...  % 颜色改为深黄色（与曲线一致）
+     'MarkerSize', 10);  % 保持标记大小10
+hold on
+plot(tspan(max_position_u_10), max_value_u_10,'r*', ...  % 颜色改为深黄色（与曲线一致）
+     'MarkerSize', 10);  % 保持标记大小10
+hold on
+plot(tspan(max_position_u_100), max_value_u_100,'c*','MarkerSize', 10);  % 保持标记大小10
+
+hold on
+xlabel('time/s')
+ylabel('$u(t)$','Interpreter','latex')
+legend('$\rho=1$','$\rho=10$','$\rho=100$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 1 0 5.5] )
+
+
+                 
+plot(tspan,a_1,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(tspan,a_10,'-r', 'LineWidth', 1);
+hold on
+plot(tspan,a_100,'-c', 'LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('$a(t)$','Interpreter','latex')
+legend('$\rho=1$','$\rho=10$','$\rho=100$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 1 0 1.1] )
+
+
+plot(tspan,b_1,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(tspan,b_10,'-r', 'LineWidth', 1);
+hold on
+plot(tspan,b_100,'-c', 'LineWidth', 1);
+hold on
+xlabel('time/s')
+ylabel('$b(t)$','Interpreter','latex')
+legend('$\rho=1$','$\rho=10$','$\rho=100$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 1 0 0.6] )
+
+                    
+t_epoch=linspace(0,2999,3000);
+plot(t_epoch,loss_1,'Color', [1, 0.8, 0], 'LineWidth', 1);
+hold on
+plot(t_epoch,loss_10,'-r', 'LineWidth', 1);
+hold on
+plot(t_epoch,loss_100,'-c', 'LineWidth', 1);
+hold on
+xlabel('epochs')
+ylabel('loss','Interpreter','latex')
+legend('$\rho=1$','$\rho=10$','$\rho=100$','Interpreter','latex')
+set(gca,'FontSize',15);
+axis( [0 3000 -0.6 -0.5] )                    
+                     
